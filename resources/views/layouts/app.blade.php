@@ -85,21 +85,45 @@
                         </button>
                         <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
                             <div class="navbar-nav mr-auto py-0">
-                                <a href="{{ route('pages.home') }}" class="nav-item nav-link active">Home</a>
+                                <a href="{{ route('pages.home') }}" class="nav-item nav-link {{ request()->routeIs('pages.home') ? 'active' : '' }}">Home</a>
                                 <a href="about.html" class="nav-item nav-link">About</a>
-                                <a href="{{ route('pages.services') }}" class="nav-item nav-link">Services</a>
-                                <a href="room.html" class="nav-item nav-link">Rooms</a>
+                                <a href="{{ route('pages.services') }}" class="nav-item nav-link {{ request()->routeIs('pages.services') ? 'active' : '' }}">Services</a>
+                                @auth
+                                    @if (auth()->user()->isAdmin())
+                                        <a href="{{ route('services.index') }}" class="nav-item nav-link {{ request()->routeIs('services.*') ? 'active' : '' }}">Manage Services</a>
+                                        <a href="{{ route('contacts.index') }}" class="nav-item nav-link {{ request()->routeIs('contacts.*') ? 'active' : '' }}">Messages</a>
+                                    @endif
+                                    @if (auth()->user()->isAdmin() || auth()->user()->isOwner())
+                                        <a href="{{ route('room-types.index') }}" class="nav-item nav-link {{ request()->routeIs('room-types.*') ? 'active' : '' }}">Manage Rooms</a>
+                                    @endif
+                                @endauth
+                                <a href="{{ route('bookings.index') }}" class="nav-item nav-link {{ request()->routeIs('bookings.*') ? 'active' : '' }}">Bookings</a>
                                 <div class="nav-item dropdown">
                                     <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
                                     <div class="dropdown-menu rounded-0 m-0">
-                                        <a href="booking.html" class="dropdown-item">Booking</a>
+                                        <a href="{{ route('bookings.index') }}" class="dropdown-item">Booking</a>
                                         <a href="team.html" class="dropdown-item">Our Team</a>
                                         <a href="testimonial.html" class="dropdown-item">Testimonial</a>
                                     </div>
                                 </div>
-                                <a href="contact.html" class="nav-item nav-link">Contact</a>
+                                <a href="{{ route('contact.create') }}" class="nav-item nav-link {{ request()->routeIs('contact.*') ? 'active' : '' }}">Contact</a>
                             </div>
-                            <a href="https://htmlcodex.com/hotel-html-template-pro" class="btn btn-primary rounded-0 py-4 px-md-5 d-none d-lg-block">Premium Version<i class="fa fa-arrow-right ms-3"></i></a>
+                            <div class="d-flex align-items-center gap-2 pe-lg-3">
+                                @auth
+                                    <span class="text-white small d-none d-lg-inline">
+                                        {{ auth()->user()->name }} ({{ auth()->user()->role }})
+                                    </span>
+                                    <form method="POST" action="{{ route('logout') }}" class="m-0">
+                                        @csrf
+                                        <button type="submit" class="btn btn-primary rounded-0 py-2 px-3">Logout</button>
+                                    </form>
+                                @else
+                                    <a href="{{ route('login') }}" class="btn btn-outline-light rounded-0 py-2 px-3">Login</a>
+                                    @if (Route::has('register'))
+                                        <a href="{{ route('register') }}" class="btn btn-primary rounded-0 py-2 px-3">Register</a>
+                                    @endif
+                                @endauth
+                            </div>
                         </div>
                     </nav>
                 </div>
@@ -109,50 +133,33 @@
 
         @yield('header')
 
+        @unless (request()->routeIs('bookings.*'))
         <!-- Booking Start -->
         <div class="container-fluid booking pb-5 wow fadeIn" data-wow-delay="0.1s">
             <div class="container">
-                <div class="bg-white shadow" style="padding: 35px;">
+                <form method="GET" action="{{ route('bookings.index') }}" class="bg-white shadow" style="padding: 35px;">
                     <div class="row g-2">
                         <div class="col-md-10">
                             <div class="row g-2">
-                                <div class="col-md-3">
-                                    <div class="date" id="date1" data-target-input="nearest">
-                                        <input type="text" class="form-control datetimepicker-input"
-                                            placeholder="Check in" data-target="#date1" data-toggle="datetimepicker" />
-                                    </div>
+                                <div class="col-md-6">
+                                    <input type="date" name="check_in" class="form-control"
+                                           min="{{ now()->toDateString() }}" value="{{ request('check_in') }}" placeholder="Check in" />
                                 </div>
-                                <div class="col-md-3">
-                                    <div class="date" id="date2" data-target-input="nearest">
-                                        <input type="text" class="form-control datetimepicker-input" placeholder="Check out" data-target="#date2" data-toggle="datetimepicker" />
-                                    </div>
-                                </div>
-                                <div class="col-md-3">
-                                    <select class="form-select">
-                                        <option selected>Adult</option>
-                                        <option value="1">Adult 1</option>
-                                        <option value="2">Adult 2</option>
-                                        <option value="3">Adult 3</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-3">
-                                    <select class="form-select">
-                                        <option selected>Child</option>
-                                        <option value="1">Child 1</option>
-                                        <option value="2">Child 2</option>
-                                        <option value="3">Child 3</option>
-                                    </select>
+                                <div class="col-md-6">
+                                    <input type="date" name="check_out" class="form-control"
+                                           min="{{ now()->addDay()->toDateString() }}" value="{{ request('check_out') }}" placeholder="Check out" />
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-2">
-                            <button class="btn btn-primary w-100">Submit</button>
+                            <button type="submit" class="btn btn-primary w-100">Book Now</button>
                         </div>
                     </div>
-                </div>
+                </form>
             </div>
         </div>
         <!-- Booking End -->
+        @endunless
 
         @yield('content')
 

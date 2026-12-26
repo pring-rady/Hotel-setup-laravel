@@ -12,7 +12,7 @@
                         <h6 class="section-title text-white text-uppercase mb-3 animated slideInDown">Luxury Living</h6>
                         <h1 class="display-3 text-white mb-4 animated slideInDown">Discover A Brand Luxurious Hotel</h1>
                         <a href="" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">Our Rooms</a>
-                        <a href="" class="btn btn-light py-md-3 px-md-5 animated slideInRight">Book A Room</a>
+                        <a href="{{ route('bookings.index') }}" class="btn btn-light py-md-3 px-md-5 animated slideInRight">Book A Room</a>
                     </div>
                 </div>
             </div>
@@ -23,7 +23,7 @@
                         <h6 class="section-title text-white text-uppercase mb-3 animated slideInDown">Luxury Living</h6>
                         <h1 class="display-3 text-white mb-4 animated slideInDown">Discover A Brand Luxurious Hotel</h1>
                         <a href="" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">Our Rooms</a>
-                        <a href="" class="btn btn-light py-md-3 px-md-5 animated slideInRight">Book A Room</a>
+                        <a href="{{ route('bookings.index') }}" class="btn btn-light py-md-3 px-md-5 animated slideInRight">Book A Room</a>
                     </div>
                 </div>
             </div>
@@ -139,7 +139,7 @@
                         <p class="text-body mb-3">Erat ipsum justo amet duo et elitr dolor, est duo duo eos lorem sed diam stet diam sed stet lorem.</p>
                         <div class="d-flex justify-content-between">
                             <a class="btn btn-sm btn-primary rounded py-2 px-4" href="">View Detail</a>
-                            <a class="btn btn-sm btn-dark rounded py-2 px-4" href="">Book Now</a>
+                            <a class="btn btn-sm btn-dark rounded py-2 px-4" href="{{ route('bookings.index') }}">Book Now</a>
                         </div>
                     </div>
                 </div>
@@ -169,7 +169,7 @@
                         <p class="text-body mb-3">Erat ipsum justo amet duo et elitr dolor, est duo duo eos lorem sed diam stet diam sed stet lorem.</p>
                         <div class="d-flex justify-content-between">
                             <a class="btn btn-sm btn-primary rounded py-2 px-4" href="">View Detail</a>
-                            <a class="btn btn-sm btn-dark rounded py-2 px-4" href="">Book Now</a>
+                            <a class="btn btn-sm btn-dark rounded py-2 px-4" href="{{ route('bookings.index') }}">Book Now</a>
                         </div>
                     </div>
                 </div>
@@ -199,7 +199,7 @@
                         <p class="text-body mb-3">Erat ipsum justo amet duo et elitr dolor, est duo duo eos lorem sed diam stet diam sed stet lorem.</p>
                         <div class="d-flex justify-content-between">
                             <a class="btn btn-sm btn-primary rounded py-2 px-4" href="">View Detail</a>
-                            <a class="btn btn-sm btn-dark rounded py-2 px-4" href="">Book Now</a>
+                            <a class="btn btn-sm btn-dark rounded py-2 px-4" href="{{ route('bookings.index') }}">Book Now</a>
                         </div>
                     </div>
                 </div>
@@ -219,7 +219,7 @@
                 <h1 class="text-white mb-4">Discover A Brand Luxurious Hotel</h1>
                 <p class="text-white mb-4">Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo justo magna dolore erat amet</p>
                 <a href="" class="btn btn-primary py-md-3 px-md-5 me-3">Our Rooms</a>
-                <a href="" class="btn btn-light py-md-3 px-md-5">Book A Room</a>
+                <a href="{{ route('bookings.index') }}" class="btn btn-light py-md-3 px-md-5">Book A Room</a>
             </div>
         </div>
         <div class="col-md-6">
