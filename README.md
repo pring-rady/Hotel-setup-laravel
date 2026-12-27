@@ -74,18 +74,7 @@ php artisan config:clear
 | `PATCH /bookings/{booking}/decline` | Any pending | Own property pending | `403` |
 | `PATCH /bookings/{booking}/cancel` | Any pending/approved | Own booking only | Own pending/approved |
 
-## Seeded Accounts (`DatabaseSeeder`)
 
-> Local development/demo accounts only — change passwords before any real deployment.
-
-| ID | Name | Email | Role |
-|---:|------|-------|------|
-| 1 | `heng` | `john@gmail.com` | `admin` |
-| 2 | `dy` | `david@gmail.com` | `seller` |
-| 3 | `thoung` | `mary@gmail.com` | `customer` |
-| — | `brononame` | `brononame456@gmail.com` | `admin` |
-
-*(Seeded password in `database/seeders/DatabaseSeeder.php`: `123456789`.)*
 
 ## Email Notification Flow
 
